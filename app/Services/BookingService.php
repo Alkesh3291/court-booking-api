@@ -14,14 +14,6 @@ use Illuminate\Support\Facades\DB;
 
 class BookingService
 {
-    /**
-     * Create a new class instance.
-     */
-    public function __construct()
-    {
-        //
-    }
-
     public function createBooking(User $user, int $slotId): Booking
     {
         try{

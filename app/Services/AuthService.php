@@ -11,14 +11,6 @@ use Illuminate\Validation\ValidationException;
 
 class AuthService
 {
-    /**
-     * Create a new class instance.
-     */
-    public function __construct()
-    {
-        //
-    }
-
     public function register(#[\SensitiveParameter] array $data): array
     {
         return DB::transaction(function () use ($data){

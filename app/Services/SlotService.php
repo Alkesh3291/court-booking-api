@@ -8,14 +8,6 @@ use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 
 class SlotService
 {
-    /**
-     * Create a new class instance.
-     */
-    public function __construct()
-    {
-        //
-    }
-
     public function getAvailableSlots(array $filters): LengthAwarePaginator
     {
         $query = Slot::query()->with('court:id,name')->where('start_time', '>', now('UTC'))->whereDoesntHave('confirmedBooking');

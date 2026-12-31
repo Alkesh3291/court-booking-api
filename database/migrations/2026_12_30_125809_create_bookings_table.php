@@ -20,7 +20,6 @@ return new class extends Migration
             $table->dateTime('cancelled_at')->nullable();
             $table->unsignedBigInteger('confirmed_slot_id')->nullable()->storedAs("CASE WHEN status = 'confirmed' THEN slot_id ELSE NULL END");
             $table->timestamps();
-            // $table->unique(['user_id', 'slot_id'], 'bookings_user_slot_unique');
             $table->unique('confirmed_slot_id', 'bookings_confirmed_slot_unique');
             $table->index(['slot_id', 'status'], 'bookings_slot_status_index');
             $table->index(['user_id', 'id'], 'bookings_user_id_index');
