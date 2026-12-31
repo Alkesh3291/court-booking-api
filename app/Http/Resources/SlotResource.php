@@ -16,10 +16,10 @@ class SlotResource extends JsonResource
     {
         return [
             'id' => $this->id,
-            'court_id' => $this->court_id,
-            'court_name' => $this->court->name,
-            'start_time' => $this->start_time->utc()->toIso8601String(),
-            'end_time' => $this->end_time->utc()->toIso8601String(),
+            'courtId' => $this->court_id,
+            'courtName' => $this->court->name,
+            'startTime' => $this->start_time->utc()->toIso8601String(),
+            'endTime' => $this->end_time->utc()->toIso8601String(),
         ];
     }
 }

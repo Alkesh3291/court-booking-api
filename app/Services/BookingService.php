@@ -30,9 +30,7 @@ class BookingService
                 $slot = Slot::query()->lockForUpdate()->find($slotId);
 
                 if (!$slot) {
-                    abort(response()->json([
-                        'message' => 'Slot not found',
-                    ], 404));
+                    abort(404);
                 }
 
                 if($slot->start_time->lessThanOrEqualTo(now('UTC'))){
@@ -87,9 +85,7 @@ class BookingService
         $slotId = $user->bookings()->whereKey($bookingId)->value('slot_id');
 
         if ($slotId === null) {
-            abort(response()->json([
-                'message' => 'Booking not found',
-            ], 404));
+            abort(404);
         }
 
         return DB::transaction(function () use ($user, $bookingId, $slotId) {
@@ -99,9 +95,11 @@ class BookingService
             $booking = $user->bookings()->where('slot_id', $slotId)->lockForUpdate()->find($bookingId);
 
             if (!$booking) {
-                abort(response()->json([
-                    'message' => 'Booking not found',
-                ], 404));
+                abort(404);
+            }
+
+            if ($booking->status === BookingStatus::CANCELLED) {
+                return $booking;
             }
 
             if ($booking->status !== BookingStatus::CONFIRMED) {
