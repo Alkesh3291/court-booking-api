@@ -11,8 +11,7 @@ use Illuminate\Http\JsonResponse;
 
 class SlotController extends Controller
 {
-    public function __construct(private readonly SlotService $slotService)
-    { }
+    public function __construct(private readonly SlotService $slotService) {}
 
     public function index(ListSlotsRequest $request): JsonResponse
     {

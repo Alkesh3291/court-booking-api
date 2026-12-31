@@ -28,25 +28,25 @@ class ListSlotsRequest extends FormRequest
                 'sometimes',
                 'integer',
                 'min:1',
-                'exists:courts,id'
+                'exists:courts,id',
             ],
 
             'date' => [
                 'sometimes',
-                'date_format:Y-m-d'
+                'date_format:Y-m-d',
             ],
 
             'page' => [
                 'sometimes',
                 'integer',
-                'min:1'
+                'min:1',
             ],
 
             'perPage' => [
                 'sometimes',
                 'integer',
                 'min:1',
-                'max:100'
+                'max:100',
             ],
         ];
     }

@@ -18,15 +18,14 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->redirectGuestsTo(
-            fn (Request $request) => $request->is('api','api/*') ? null : route('login')
+            fn (Request $request) => $request->is('api', 'api/*') ? null : route('login')
         );
 
         $middleware->trimStrings(except: ['passwordConfirmation']);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
-            fn (Request $request, Throwable $e): bool =>
-                $request->is('api', 'api/*')
+            fn (Request $request, Throwable $e): bool => $request->is('api', 'api/*')
                 || $request->expectsJson()
         );
 

@@ -13,7 +13,7 @@ class AuthService
 {
     public function register(#[\SensitiveParameter] array $data): array
     {
-        return DB::transaction(function () use ($data){
+        return DB::transaction(function () use ($data) {
             try {
                 $user = User::create([
                     'name' => $data['name'],
@@ -23,7 +23,7 @@ class AuthService
             } catch (UniqueConstraintViolationException $e) {
                 $detail = $e->errorInfo[2] ?? '';
 
-                if (!str_contains($detail, 'users_email_unique') && !str_contains($detail, 'users.email')) {
+                if (! str_contains($detail, 'users_email_unique') && ! str_contains($detail, 'users.email')) {
                     throw $e;
                 }
 
@@ -33,6 +33,7 @@ class AuthService
                     ],
                 ]);
             }
+
             return $this->issueToken($user);
         });
     }
@@ -41,8 +42,8 @@ class AuthService
     {
         $user = User::where('email', $data['email'])->first();
 
-        if (!$user || !Hash::check($data['password'], $user->password)) {
-           throw new InvalidCredentialsException();
+        if (! $user || ! Hash::check($data['password'], $user->password)) {
+            throw new InvalidCredentialsException;
         }
 
         return $this->issueToken($user);

@@ -20,8 +20,9 @@ class BookingHistoryTest extends ApiTestCase
         $this->signIn();
         $other = $this->customer();
         $this->booking($other);
-        $this->getJson('/api/bookings?userId=' . $other->id)->assertJsonCount(0, 'data')->assertJsonPath('meta.total', 0);
+        $this->getJson('/api/bookings?userId='.$other->id)->assertJsonCount(0, 'data')->assertJsonPath('meta.total', 0);
     }
+
     public function test_includes_slot_details(): void
     {
         $slot = $this->slot();
@@ -38,6 +39,7 @@ class BookingHistoryTest extends ApiTestCase
         $this->getJson('/api/bookings')->assertJsonPath('data.0.status', 'cancelled')
             ->assertJsonPath('data.0.cancelledAt', now('UTC')->toIso8601String());
     }
+
     public function test_history_pagination(): void
     {
         $user = $this->signIn();

@@ -26,14 +26,14 @@ class ListBookingsRequest extends FormRequest
             'page' => [
                 'sometimes',
                 'integer',
-                'min:1'
+                'min:1',
             ],
 
             'perPage' => [
                 'sometimes',
                 'integer',
                 'min:1',
-                'max:100'
+                'max:100',
             ],
         ];
     }

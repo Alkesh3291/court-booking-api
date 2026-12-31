@@ -23,8 +23,8 @@ return new class extends Migration
             $table->unique('confirmed_slot_id', 'bookings_confirmed_slot_unique');
             $table->index(['slot_id', 'status'], 'bookings_slot_status_index');
             $table->index(['user_id', 'id'], 'bookings_user_id_index');
-            });
-            DB::statement('ALTER TABLE bookings ADD CONSTRAINT bookings_cancelled_at CHECK (status = "cancelled" AND cancelled_at IS NOT NULL OR status = "confirmed" AND cancelled_at IS NULL)');
+        });
+        DB::statement('ALTER TABLE bookings ADD CONSTRAINT bookings_cancelled_at CHECK (status = "cancelled" AND cancelled_at IS NOT NULL OR status = "confirmed" AND cancelled_at IS NULL)');
     }
 
     /**

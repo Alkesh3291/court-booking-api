@@ -11,8 +11,7 @@ use Illuminate\Http\JsonResponse;
 
 class AuthController extends Controller
 {
-    public function __construct(private readonly AuthService $authService)
-    {}
+    public function __construct(private readonly AuthService $authService) {}
 
     public function register(RegisterRequest $request): JsonResponse
     {
@@ -43,7 +42,7 @@ class AuthController extends Controller
             'data' => [
                 'user' => new UserResource($data['user']),
                 'token' => $data['token'],
-                'tokenType' => 'Bearer'
+                'tokenType' => 'Bearer',
             ],
         ], $status)->header('Cache-Control', 'no-store');
     }

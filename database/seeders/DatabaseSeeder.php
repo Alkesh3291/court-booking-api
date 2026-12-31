@@ -19,7 +19,7 @@ class DatabaseSeeder extends Seeder
     {
         // User::factory(10)->create();
 
-        DB::transaction(function() {
+        DB::transaction(function () {
             User::factory()->create([
                 'name' => 'Customer One',
                 'email' => 'customer1@example.com',

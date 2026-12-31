@@ -2,7 +2,6 @@
 
 namespace App\Http\Resources;
 
-
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;

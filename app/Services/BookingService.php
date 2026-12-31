@@ -16,22 +16,22 @@ class BookingService
 {
     public function createBooking(User $user, int $slotId): Booking
     {
-        try{
+        try {
             return DB::transaction(function () use ($user, $slotId) {
 
                 $slot = Slot::query()->lockForUpdate()->find($slotId);
 
-                if (!$slot) {
+                if (! $slot) {
                     abort(404);
                 }
 
-                if($slot->start_time->lessThanOrEqualTo(now('UTC'))){
+                if ($slot->start_time->lessThanOrEqualTo(now('UTC'))) {
                     throw new BookingConflictException('This slot is no longer available for booking.');
                 }
 
                 $duplicateBooking = $slot->bookings()->where('user_id', $user->id)->lockForUpdate()->first(['id']);
 
-                if($duplicateBooking) {
+                if ($duplicateBooking) {
                     throw new BookingConflictException('You have already booked this slot.');
                 }
 
@@ -51,10 +51,10 @@ class BookingService
         } catch (UniqueConstraintViolationException $e) {
             $detail = $e->errorInfo[2] ?? '';
 
-            if (!str_contains($detail, 'bookings_confirmed_slot_unique') &&
-                !str_contains($detail, 'bookings.confirmed_slot_id') &&
-                !str_contains($detail, 'bookings_user_slot_unique')
-            ){
+            if (! str_contains($detail, 'bookings_confirmed_slot_unique') &&
+                ! str_contains($detail, 'bookings.confirmed_slot_id') &&
+                ! str_contains($detail, 'bookings_user_slot_unique')
+            ) {
                 throw $e;
             }
 
@@ -86,7 +86,7 @@ class BookingService
 
             $booking = $user->bookings()->where('slot_id', $slotId)->lockForUpdate()->find($bookingId);
 
-            if (!$booking) {
+            if (! $booking) {
                 abort(404);
             }
 

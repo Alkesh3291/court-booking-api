@@ -26,7 +26,7 @@ class RegisterRequest extends FormRequest
             'name' => [
                 'required',
                 'string',
-                'max:255'
+                'max:255',
             ],
 
             'email' => [
@@ -35,19 +35,19 @@ class RegisterRequest extends FormRequest
                 'string',
                 'email',
                 'max:255',
-                'unique:users,email'
+                'unique:users,email',
             ],
 
             'password' => [
                 'required',
                 'string',
-                'min:8'
+                'min:8',
             ],
 
             'passwordConfirmation' => [
                 'required',
                 'string',
-                'same:password'
+                'same:password',
             ],
         ];
     }

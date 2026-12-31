@@ -7,7 +7,6 @@ use App\Models\Booking;
 use App\Models\Slot;
 use App\Models\User;
 use Carbon\CarbonImmutable;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use RuntimeException;
 
@@ -23,8 +22,8 @@ class BookingSeeder extends Seeder
 
         $slots = Slot::query()->where('start_time', '>', CarbonImmutable::now('UTC'))->orderBy('id')->limit(3)->get();
 
-        if($slots->count() < 3) {
-           throw new RuntimeException('At least 3 future slots are required to seed booking.');
+        if ($slots->count() < 3) {
+            throw new RuntimeException('At least 3 future slots are required to seed booking.');
         }
 
         Booking::create([

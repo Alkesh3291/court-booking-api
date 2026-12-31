@@ -24,6 +24,7 @@ class AvailableSlotsTest extends ApiTestCase
         $this->booking($this->customer());
         $this->getJson('/api/slots')->assertJsonCount(0, 'data');
     }
+
     public function test_cancelled_slots_are_visible(): void
     {
         $slot = $this->slot();
@@ -35,7 +36,7 @@ class AvailableSlotsTest extends ApiTestCase
     {
         $this->slot();
         $slot = $this->slot();
-        $this->getJson('/api/slots?courtId=' . $slot->court_id)->assertJsonCount(1, 'data')->assertJsonPath('data.0.id', $slot->id);
+        $this->getJson('/api/slots?courtId='.$slot->court_id)->assertJsonCount(1, 'data')->assertJsonPath('data.0.id', $slot->id);
     }
 
     public function test_utc_date_filter_includes_midnight_and_excludes_next_day(): void
@@ -45,12 +46,13 @@ class AvailableSlotsTest extends ApiTestCase
         $this->slot(129600);
         $this->getJson('/api/slots?date=2030-01-06')->assertJsonCount(1, 'data')->assertJsonPath('data.0.id', $slot->id);
     }
+
     public function test_combined_filters(): void
     {
         $slot = $this->slot();
         $this->slot(172800, $slot->court);
         $this->slot();
-        $this->getJson('/api/slots?date=2030-01-06&courtId=' . $slot->court_id)->assertJsonCount(1, 'data')->assertJsonPath('data.0.id', $slot->id);
+        $this->getJson('/api/slots?date=2030-01-06&courtId='.$slot->court_id)->assertJsonCount(1, 'data')->assertJsonPath('data.0.id', $slot->id);
     }
 
     public function test_pagination_and_invalid_filters(): void
